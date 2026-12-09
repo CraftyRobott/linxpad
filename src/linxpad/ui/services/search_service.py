@@ -27,11 +27,12 @@ class SearchService:
         self._state = state
 
     def app_results(self, query: str) -> list[dict]:
+        is_app_hidden = getattr(self._state, "is_app_hidden", lambda _app_id: False)
         return sorted(
             [
                 {**a.to_dict(), "type": "app"}
                 for a in self._state.apps.values()
-                if not self._state.is_app_hidden(a.id)
+                if not is_app_hidden(a.id)
                 and (query in a.name.lower() or query in (a.comment or "").lower())
             ],
             key=lambda x: x["name"].lower(),
