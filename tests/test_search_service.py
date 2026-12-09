@@ -21,7 +21,9 @@ class FakeApp:
 
 
 def make_service(apps):
-    return SearchService(SimpleNamespace(apps={a.name: a for a in apps}))
+    state = SimpleNamespace(apps={a.name: a for a in apps})
+    state.is_app_hidden = lambda app_id: False
+    return SearchService(state)
 
 
 class FakeWorker:
