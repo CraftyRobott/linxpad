@@ -48,6 +48,7 @@ from .event_filters import DropTargetFilter, MousePressFilter, ResizeFilter
 from .graphics import DotsIndicator, GridView
 from .services import SearchService
 from .settings_view import SettingsView
+from .manage_apps_view import ManageAppsView
 from .theme import (
     FLIP_ZONE_HOT,
     FLIP_ZONE_IDLE,
@@ -547,6 +548,7 @@ class LauncherWindow(QMainWindow):
         if not hasattr(self, "_settings_view"):
             self._settings_view = SettingsView(self._settings, self.centralWidget())
             self._settings_view.closed.connect(self._on_settings_closed)
+            self._settings_view.manage_apps_requested.connect(self._open_manage_apps)
         self._settings_view.setGeometry(self.centralWidget().rect())
         self._settings_view.show()
         self._settings_view.raise_()
@@ -560,6 +562,33 @@ class LauncherWindow(QMainWindow):
         anim.setEndValue(geo)
         anim.setEasingCurve(QEasingCurve.Type.OutCubic)
         anim.start()
+
+    def _open_manage_apps(self) -> None:
+        if not hasattr(self, "_manage_apps_view"):
+            self._manage_apps_view = ManageAppsView(
+                self.state,
+                self._on_app_visibility_changed,
+                self.centralWidget(),
+            )
+            self._manage_apps_view.closed.connect(self._on_manage_apps_closed)
+        self._manage_apps_view.setGeometry(self.centralWidget().rect())
+        self._manage_apps_view.show()
+        self._manage_apps_view.raise_()
+        self._manage_apps_view.setFocus()
+
+    def _on_manage_apps_closed(self) -> None:
+        if hasattr(self, "_settings_view"):
+            self._settings_view.show()
+            self._settings_view.raise_()
+            self._settings_view.setFocus()
+
+    def _on_app_visibility_changed(self) -> None:
+        query = self._search.text().strip().lower()
+        if query:
+            self._search_view.set_query(query)
+            self._show_search()
+        else:
+            self.refresh_display()
 
     def _on_settings_closed(
         self,
