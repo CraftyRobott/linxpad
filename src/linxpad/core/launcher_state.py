@@ -184,11 +184,29 @@ class LauncherState:
             logger.info("Updated app %s in place", app_id)
         return changed
 
+    # ── application visibility ───────────────────────────────────────────────
+
+    def is_app_hidden(self, app_id: str) -> bool:
+        """Return whether an application is hidden from launcher views."""
+        app = self.apps.get(app_id)
+        return bool(app and app.extra.get("hidden", False))
+
+    def set_app_hidden(self, app_id: str, hidden: bool) -> None:
+        """Hide or show an app without changing its position or folder membership."""
+        app = self.apps.get(app_id)
+        if not app or self.is_app_hidden(app_id) == hidden:
+            return
+        if hidden:
+            app.extra["hidden"] = True
+        else:
+            app.extra.pop("hidden", None)
+        self.save()
+
     # ── grid helpers ─────────────────────────────────────────────────────────
 
     def get_main_items(self) -> list[dict]:
         """Flat list of all main-view items sorted by sort_id."""
-        items = [{**a.to_dict(), "type": "app"} for a in self.apps.values() if a.folder_id is None]
+        items = [\n            {**a.to_dict(), "type": "app"}\n            for a in self.apps.values()\n            if a.folder_id is None and not self.is_app_hidden(a.id)\n        ]
         items += [self._folder_dict(f) for f in self.folders.values()]
         return sorted(items, key=lambda x: x["sortId"])
 
