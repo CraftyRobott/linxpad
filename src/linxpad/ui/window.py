@@ -47,8 +47,8 @@ from .components import InlineTitle
 from .event_filters import DropTargetFilter, MousePressFilter, ResizeFilter
 from .graphics import DotsIndicator, GridView
 from .services import SearchService
-from .settings_view import SettingsView
 from .manage_apps_view import ManageAppsView
+from .settings_view import SettingsView
 from .theme import (
     FLIP_ZONE_HOT,
     FLIP_ZONE_IDLE,
