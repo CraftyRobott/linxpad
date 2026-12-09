@@ -518,7 +518,10 @@ class LauncherState:
         """Folder dict with first 4 child app dicts embedded as 'children'."""
         children = [
             {**self.apps[aid].to_dict(), "type": "app"}
-            for aid in [\n                aid for aid in folder.app_ids\n                if aid in self.apps and not self.is_app_hidden(aid)\n            ][:4]
+            for aid in [
+                aid for aid in folder.app_ids
+                if aid in self.apps and not self.is_app_hidden(aid)
+            ][:4]
         ]
         return {**folder.to_dict(), "type": "folder", "children": children}
 
