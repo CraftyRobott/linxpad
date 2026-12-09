@@ -38,6 +38,7 @@ linxpad/
 │   │   ├── window.py                # Main launcher window (QMainWindow)
 │   │   ├── theme.py                 # Colour palette and stylesheet constants
 │   │   ├── settings_view.py         # Settings panel widget
+│   │   ├── manage_apps_view.py      # Overlay for showing and hiding installed apps
 │   │   ├── event_filters.py         # Reusable QObject event filters (mouse press, resize)
 │   │   │
 │   │   ├── graphics/                # QGraphicsScene/QGraphicsView layer
