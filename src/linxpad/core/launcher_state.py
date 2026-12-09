@@ -206,7 +206,11 @@ class LauncherState:
 
     def get_main_items(self) -> list[dict]:
         """Flat list of all main-view items sorted by sort_id."""
-        items = [\n            {**a.to_dict(), "type": "app"}\n            for a in self.apps.values()\n            if a.folder_id is None and not self.is_app_hidden(a.id)\n        ]
+        items = [
+            {**a.to_dict(), "type": "app"}
+            for a in self.apps.values()
+            if a.folder_id is None and not self.is_app_hidden(a.id)
+        ]
         items += [self._folder_dict(f) for f in self.folders.values()]
         return sorted(items, key=lambda x: x["sortId"])
 
@@ -515,7 +519,7 @@ class LauncherState:
         children = [
             {**self.apps[aid].to_dict(), "type": "app"}
             for aid in folder.app_ids[:4]
-            if aid in self.apps
+            if aid in self.apps and not self.is_app_hidden(aid)
         ]
         return {**folder.to_dict(), "type": "folder", "children": children}
 
