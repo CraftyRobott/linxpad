@@ -17,6 +17,7 @@ import copy
 from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtWidgets import (
     QCheckBox,
+    QPushButton,
     QHBoxLayout,
     QLabel,
     QSlider,
@@ -114,6 +115,7 @@ class SettingsView(QWidget):
     """
 
     closed = pyqtSignal(int, int, int, int, bool, bool)
+    manage_apps_requested = pyqtSignal()
 
     def __init__(self, settings, parent=None):
         super().__init__(parent)
@@ -188,6 +190,16 @@ class SettingsView(QWidget):
         web_help.setWordWrap(True)
         web_help.setStyleSheet("color: #888; font-size: 12px; background: transparent;")
         layout.addWidget(web_help)
+
+        manage_apps = QPushButton("Manage Applications…")
+        manage_apps.setCursor(Qt.CursorShape.PointingHandCursor)
+        manage_apps.setStyleSheet(
+            "QPushButton { color: #ddd; background: #303030; border: 1px solid #555; "
+            "border-radius: 7px; padding: 9px 12px; text-align: left; }"
+            "QPushButton:hover { background: #3b3b3b; }"
+        )
+        manage_apps.clicked.connect(self.manage_apps_requested.emit)
+        layout.addWidget(manage_apps)
 
         self._original_values = copy.deepcopy(
             {
