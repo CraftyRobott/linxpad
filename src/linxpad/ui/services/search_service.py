@@ -31,7 +31,7 @@ class SearchService:
             [
                 {**a.to_dict(), "type": "app"}
                 for a in self._state.apps.values()
-                if query in a.name.lower() or query in (a.comment or "").lower()
+                if not self._state.is_app_hidden(a.id)\n                and (query in a.name.lower() or query in (a.comment or "").lower())
             ],
             key=lambda x: x["name"].lower(),
         )
