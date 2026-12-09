@@ -13,6 +13,7 @@ from linxpad.ui.services.search_service import SearchService, WebSearchControlle
 
 class FakeApp:
     def __init__(self, name, comment=None):
+        self.id = name
         self.name = name
         self.comment = comment
 
